@@ -10,7 +10,7 @@ The slave (transmitter module, receiver, flight controller, etc) replies to [[CR
 * uint8_t config parameter protocol version (0)
 
 ```
-TX: C* 1C 29 EA EE                                  к.)ко
+TX: C8 1C 29 EA EE                                  к.)ко
     53 49 59 49 20 46 4D 33 30 00 45 4C 52 53 00 00 SIYI FM30.ELRS..
     00 00 00 00 00 00 13 00                         ........
     CA
