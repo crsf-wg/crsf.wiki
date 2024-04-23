@@ -9,6 +9,8 @@ The slave (transmitter module, receiver, flight controller, etc) replies to [[CR
 * uint8_t config parameter count
 * uint8_t config parameter protocol version (0)
 
+The Extended Source field should be used by the requesting device (which sent [[CRSF_FRAMETYPE_DEVICE_PING]]) to determine the type of client device responding, such as the transmitter module with address 0xEE. See [[CRSF Addresses]] for a full list.
+
 ```
 TX: C8 1C 29 EA EE                                  к.)ко
     53 49 59 49 20 46 4D 33 30 00 45 4C 52 53 00 00 SIYI FM30.ELRS..
@@ -27,3 +29,7 @@ EA EE = extended packet dest/src (handset/txmodule)
 CA = CRC
 ```
 
+### Quirks
+
+* Serial Number - ExpressLRS always sends `45 4C 52 53` for serial number, which is ASCII "ELRS".
+* Software Version - ExpressLRS may send 00 or FF for MIN and REV fields if the device is not running a tagged release version.
