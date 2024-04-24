@@ -2,7 +2,7 @@
 
 The slave (transmitter module, receiver, flight controller, etc) replies to [[CRSF_FRAMETYPE_DEVICE_PING]] with an extended frame type `CRSF_FRAMETYPE_DEVICE_INFO` if the ping's destination matches the device's type. This contains the device display name, serial number, hardware version, software version, field count, and parameter protocol version.
 
-* string Display name
+* null-terminated string Display name
 * uint32_t serial number - always "ELRS" for ExpressLRS
 * uint32_t hardware version
 * uint32_t software version
@@ -31,5 +31,6 @@ CA = CRC
 
 ### Quirks
 
+* Display Name - ExpressLRS / EdgeTX limited to 15 characters
 * Serial Number - ExpressLRS always sends `45 4C 52 53` for serial number, which is ASCII "ELRS".
 * Software Version - ExpressLRS may send 00 or FF for MIN and REV fields if the device is not running a tagged release version.
