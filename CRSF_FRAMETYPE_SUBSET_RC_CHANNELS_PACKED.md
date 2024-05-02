@@ -16,9 +16,9 @@ The subset channels packet allows for the sending channels data in arbitrary pre
 
 | Bits/Channel | Packet Value | us Value |
 |--|--|--|
-| 10 | 1 | 1001us |
-| 11 | 1 | 1000.5us |
-| 12 | 1 | 1000.25us |
-| 13 | 1 | 1000.125us |
+| 10 | 1 | 989us |
+| 11 | 1 | 988.5us |
+| 12 | 1 | 988.25us |
+| 13 | 1 | 988.125us |
 
 All channels data is packed -- each channel value is not byte aligned. The number of channels present in the packet is implied from the packet length.
