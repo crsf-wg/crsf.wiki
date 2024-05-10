@@ -1,5 +1,7 @@
 # CRSF Protocol Specifications
 
+This documentation for the CRSF protocol is the collected opinions of CapnBry, created by reverse engineering or reading the source code of various open source projects and is the basis of the implementation in the ExpressLRS project. _Only by first understanding the existing protocol can we seek to build upon it._
+
 * [[Physical Layer]] - Serial configuration and such
 * [[Message Format]]
 * [[CRSF Addresses]] - Addresses used for SRC/DEST fields
