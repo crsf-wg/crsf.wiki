@@ -163,7 +163,7 @@ with serial.Serial(args.port, args.baud, timeout=2) as ser:
             # is 4-64 bytes, and the CRC validates
             expected_len = input[1] + 2
             if expected_len > 64 or expected_len < 4:
-                input = []
+                input = bytearray()
             elif len(input) >= expected_len:
                 single = input[:expected_len] # copy out this whole packet
                 input = input[expected_len:] # and remove it from the buffer
