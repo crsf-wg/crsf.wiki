@@ -1,14 +1,21 @@
 Telemetry Item / CRSFv3
 
-Uplink (TX to RX) signal information
+Uplink (Ground to UAV) signal information - see [[CRSF_FRAMETYPE_LINK_STATISTICS]]
 
 * uint8_t RSSI dBm (positiveized?)
 * uint8_t RSSI percent (0-100)
-* uint8_t Link Quality (0-100) 0 indicates disconnected
+* uint8_t Link Quality (0-100)
+  * Uplink LQ of 0 may used to indicate a disconnected status to the handset
 * int8_t SNR
-* uint8_t downlink (sic) power - not currently populated
-* uint8_t Packet rate FPS / 10 - not currently populated. CapnBry: there is no spec for this so I'm going to call it FPS/10
+* uint8_t downlink (sic) RF power - not currently populated?
+* uint8_t Packet rate FPS / 10 - not currently populated?
   * e.g. 50Hz sent as 0x05 / 5
   * e.g. 150Hz sent as 0x0F / 15
   * e.g. 333Hz sent as 0x21 / 33
   * e.g. 1000Hz sent as 0x64 / 100
+
+### Usage
+
+* Betaflight uses only RSSI dBm, RSSI percent, Link Quality, SNR (4.5.0)
+* EdgeTX uses only RSSI percent, downlink power, FPS. Note both uplink and downlink power populate the same telemetry field (2.10)
+* ExpressLRS does not generate this frame
