@@ -1,4 +1,10 @@
-CRSF supports both UART-based and I2C connections for communicating between endpoints.
+CRSF supports both UART-based and I2C connections for communicating between endpoints. However, AFAIK:
+
+* Nothing uses I2C
+* Receivers: Full Duplex (Half Duplex is not supported)
+* Transmitters
+  * Internal Modules: Full Duplex
+  * External Modules: Half Duplex
 
 ## UART Based
 
