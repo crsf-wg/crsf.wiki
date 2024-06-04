@@ -3,8 +3,8 @@ Telemetry Item / CRSFv3
 Uplink (Ground to UAV) signal information - see [[CRSF_FRAMETYPE_LINK_STATISTICS]]
 
 * uint8_t RSSI dBm (positiveized?)
-* uint8_t RSSI percent (0-100)
-* uint8_t Link Quality (0-100)
+* uint8_t RSSI percent
+* uint8_t Link Quality
   * Uplink LQ of 0 may used to indicate a disconnected status to the handset
 * int8_t SNR
 * uint8_t downlink (sic) RF power - not currently populated?
