@@ -17,5 +17,5 @@ Uplink (Ground to UAV) signal information - see [[CRSF_FRAMETYPE_LINK_STATISTICS
 ### Usage
 
 * Betaflight uses only RSSI dBm, RSSI percent, Link Quality, SNR (4.5.0)
-* EdgeTX uses only RSSI percent, downlink power, FPS. Note both uplink and downlink power populate the same telemetry field (2.10)
+* EdgeTX uses only RSSI percent, downlink power, FPS. Note both uplink and downlink RF power go into the same EdgeTX telemetry item (2.10.0)
 * ExpressLRS does not generate this frame
