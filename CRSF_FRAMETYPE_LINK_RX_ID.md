@@ -1,12 +1,12 @@
 Telemetry Item / CRSFv3
 
-Downlink (RX to TX) Signal information
+Downlink (UAV to Ground) Signal information - see [[CRSF_FRAMETYPE_LINK_STATISTICS]]
 
 * uint8_t downlink RSSI dBm (positivized?)
 * uint8_t downlink RSSI percent
 * uint8_t downlink Link Quality
 * int8_t downlink SNR
-* uint8_t uplink (sic) RF power index - see [[CRSF_FRAMETYPE_LINK_STATISTICS]]
+* uint8_t uplink (sic) RF power index
 
 ### Usage
 
