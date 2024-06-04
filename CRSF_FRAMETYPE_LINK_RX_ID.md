@@ -6,7 +6,7 @@ Downlink (RX to TX) Signal information
 * uint8_t downlink RSSI percent
 * uint8_t downlink Link Quality
 * int8_t downlink SNR
-* uint8_t uplink (sic) RF power index - see [[CRSF_FRAMETYPE_LINKSTATISTICS]]
+* uint8_t uplink (sic) RF power index - see [[CRSF_FRAMETYPE_LINK_STATISTICS]]
 
 ### Usage
 
