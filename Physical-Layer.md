@@ -31,4 +31,4 @@ Half Duplex CRSF is a single wire carrying data in both directions. Half duplex 
 
 ## I2C Based
 
-Some devices use Multimaster mode I2C at 100kHz rate. I2C is a bus system using two wires SDA and SCL with pullups on both lines and [[7-bit addresses | CRSF Addresses]]. 
+"_Some devices use Multimaster mode I2C_" at 100kHz rate. I2C is a bus system using two wires SDA and SCL with pullups on both lines and [[7-bit addresses | CRSF Addresses]]. 
