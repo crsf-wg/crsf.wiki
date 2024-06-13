@@ -156,7 +156,7 @@ with serial.Serial(args.port, args.baud, timeout=2) as ser:
                 ser.write(channelsCrsfToChannelsPacket([992 for ch in range(16)]))
             time.sleep(0.020)
 
-        if len(input) > 2:
+        while len(input) > 2:
             # This simple parser works with malformed CRSF streams
             # it does not check the first byte for SYNC_BYTE, but
             # instead just looks for anything where the packet length
@@ -173,4 +173,6 @@ with serial.Serial(args.port, args.baud, timeout=2) as ser:
                     print(f"crc error: {packet}")
                 else:
                     handleCrsfPacket(single[2], single)
+            else:
+                break
 ```
