@@ -1,12 +1,12 @@
 ### Parameter info (0x2B)
 
 Response to 0x2C.
-Payload is `[field index] [field chunks remaining] [parent] [type] [flags] [label] [value]`. All strings are ASCII and sent null-terminated (e.g. "Hi" is sent `48 69 00`)
+Payload is `[field index] [field chunks remaining] [parent] [type/hidden] [label] [value]`. All strings are ASCII and sent null-terminated (e.g. "Hi" is sent `48 69 00`)
 
 * uint8_t field index 
 * uint8_t chunks remaining after this one
 * uint8_t parent - field index of the parent field if this item is a sub-item, or 0 if the item is at the top level
-* uint8_t type
+* uint8_t type:7 (low 7 bits)
   * 0x00 = UINT8 
   * 0x01 = INT8
   * 0x02 = UINT16
@@ -19,7 +19,7 @@ Payload is `[field index] [field chunks remaining] [parent] [type] [flags] [labe
   * 0x0C = INFO (display string, not configurable)
   * 0x0D = COMMAND
   * 0x0F = VTX ?
-* uint8_t flags - If 0x80, value is not to be displayed by the receiver (hidden)
+* uint8_t hidden:1 - If 0x80, value is not to be displayed by the receiver (hidden)
 * string label - Parameter name
 * (variable length) value
 
