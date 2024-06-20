@@ -6,7 +6,8 @@ Payload is `[field index] [field chunks remaining] [parent] [type/hidden] [label
 * uint8_t field index 
 * uint8_t chunks remaining after this one
 * uint8_t parent - field index of the parent field if this item is a sub-item, or 0 if the item is at the top level
-* uint8_t type:7 (low 7 bits)
+* uint8_t type/hidden
+  * **low 7 bits**
   * 0x00 = UINT8 
   * 0x01 = INT8
   * 0x02 = UINT16
@@ -19,7 +20,7 @@ Payload is `[field index] [field chunks remaining] [parent] [type/hidden] [label
   * 0x0C = INFO (display string, not configurable)
   * 0x0D = COMMAND
   * 0x0F = VTX ?
-* uint8_t hidden:1 - If 0x80, value is not to be displayed by the receiver (hidden)
+  * high bit: hidden - If set, parameter is not to be displayed by the destination
 * string label - Parameter name
 * (variable length) value
 
