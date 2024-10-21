@@ -130,11 +130,11 @@ Signed integers are encoded using ZigZag encoding to preseve space. Encoding the
 
 ## String Type (`STRING`)
 
-The `STRING` type is used to contain variable length strings, byte arrays or custom embedded subsensors. A string is a Varint encoded length, followed by UTF-8 character date, encoded as a sequence of varints.
+A string is a Varint encoded length, followed by UTF-8 character date, encoded as a sequence of varints.
 
 ## Compound Sensor Formal Specification
 
-Compound sensors may be submitted the the crsf-wg for approval and inclusion in the formal specification. An approved compound sensor will be assigned a permanent ID referred to here as the `eType`. Care should be taken to define the sensor as broadly as possible to support the most generalized usage and the largest collection of sensor items rather than simply requesting a new eType for individual values.
+Compound sensors may be submitted the the crsf-wg for approval and inclusion in the formal CRSF-E dictionary. An approved compound sensor will be assigned a permanent ID referred to here as the `eType`. Care should be taken to define the sensor as broadly as possible to support the most generalized usage and the largest collection of sensor items rather than simply requesting a new eType for individual values.
 
 Sensor definitions **must** contain at least 4 sections
 
