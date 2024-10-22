@@ -11,13 +11,13 @@ CRSF defines a handful of telemetry frame definitions to provide basic informati
 * Type: Hex `0x1b` / Dec `27`
 * Size: 2-60 bytes
 
-The payload of a CRSF-E telemetry frame is defined as one or more CRSF-E compound sensors, each having a pre-determined sensor ID (`eType`), length, and payload. A compound sensor can not span multiple frames-- each CRSF-E frame must be entirely self-contained. 
+The payload of a CRSF-E telemetry frame is defined as one or more CRSF-E compound sensors, each having a pre-determined sensor ID (`eType`), length, and payload. A compound sensor can not span multiple frames-- each CRSF-E frame must be entirely self-contained.
 
 ### Compound Sensor
 
-A compound sensor is a collection of related sensor values, and is identical to the current system of CRSF telemetry items. For example, a `BATTERY_SENSOR` compound sensor would be comprised of battery voltage, current, mAh used capacity, and percentage. Individual sensors should be packed into groups for bandwidth efficiency and coherency of values (i.e they were all collected at the same time). Sensor IDs (`eTypes`) are allocated by the crsf-wg and use fixed structure messages.
+A compound sensor is a collection of related sensor values, and is identical to the current system of CRSF telemetry items. For example, a `BATTERY_SENSOR` compound sensor would be comprised of battery voltage, current, mAh used capacity, and percentage. Individual sensors should be packed into groups for bandwidth efficiency and coherency of values (i.e they were all collected at the same time). Sensor IDs (`eTypes`) are allocated by the crsf-wg and use fixed structure messages. The length is included in every compound sensor to allow older parsers to skip eTypes they do not know how to parse.
 
-The length is included in every compound sensor to allow older parsers to skip eTypes they do not know how to parse. Queuing mechanisms are permitted to join multiple compound sensors into one CRSF frame.
+There is no guarantee of delivery for any sensor that is transmitted as well as no guarantee that the sensors will be arrive in the order they were sent. 
 
 #### Optional Fields 
 
@@ -130,7 +130,7 @@ Signed integers are encoded using ZigZag encoding to preseve space. Encoding the
 
 ## String Type (`STRING`)
 
-A string is a Varint encoded length, followed by UTF-8 character date, encoded as a sequence of varints.
+A string is a Varint encoded length, followed by UTF-8 character data, encoded as a sequence of varints.
 
 ## Compound Sensor Formal Specification
 
@@ -257,7 +257,7 @@ Notes
 |--|--|--|
 | eType | `UINT` | `0x08` / `8`
 | Length | `UINT` | Total encoded length of all data in this message |
-| Start Battery Index | `UINT` | 0-based battery index if multiple batteries are present (optional, see notes) |
+| Battery Index | `UINT` | 0-based battery index |
 | Total Voltage | `UINT` | Total battery voltage in centivolts (0.01V) |
 | Total Current | `UINT` | Current in centiamps (0.01A) |
 | mAh Usage | `UINT` | mAh consumed this session |
@@ -269,7 +269,7 @@ Example payload: `0x08 0x08 0x00 0xd9 0x13 0xeb 0x0b 0x97 0x11 0x14`
 |--|--|--|--|
 | eType | `0x08` | 8 | Battery compound sensor begin |
 | Length | `0x08` | 8 | 8 bytes follow |
-| Start Battery Index | `0x00` | 0 | First battery index included in this report |
+| Battery Index | `0x00` | 0 | First battery |
 | Total Voltage | `0xd9 0x13` | 2521 | 25.21V |
 | Total Current | `0xeb 0x0b` | 1899 | 18.99A |
 | Used capacity | `0x97 0x11` | 2199 | 2199mAh used  |
@@ -277,7 +277,7 @@ Example payload: `0x08 0x08 0x00 0xd9 0x13 0xeb 0x0b 0x97 0x11 0x14`
 
 Notes
 
-* Multiple batteries may be contained in the same report by repeating the last 4 fields, each representing the sequentially next battery.
+* One battery per report
 
 ### Example: Model Name (eType 0x03)
 
