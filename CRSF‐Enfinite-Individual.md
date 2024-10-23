@@ -76,10 +76,10 @@ In order to logically group sensors without allocating an eType for each instanc
 * Type: VARINT / LEN
 * Decription: A battery's single cell voltage in millivolts (0.001V).
 
-### Example: Battery Cell Voltages (eType 0x02)
+### Example: Battery Voltage (eType 0x02)
 
 * Type: LEN
-* Description: Top level item for sending multiple cell voltages
+* Description: Top level item for sending total battery or multiple cell voltages
 * Subitems:
     * Index (0x00) - Optional. 0-based battery index of which instance this item represents. If not present in the subitem, battery 0 (first battery) is implied. Index **must** be the first value in the submessage.
     *  Voltage Millivolts (0x01) - (Repeats, Optional) Cell voltage. Repeat for each cell present. Fill only the optional fields to the last available value. i.e. do not fill the entire report with zeroes if the values are not available.
@@ -93,7 +93,7 @@ Example payload (cell voltage):
 
 | Field | Bytes | Value | Description |
 |--|--|--|--|
-| eType | `0x09` | 9 | Battery cell voltages begin (type LEN) |
+| eType | `0x09` | 9 | Battery voltage begin (type LEN) |
 | LEN | `0x0c` | 12 | Length of subitems |
 | Index eType | `0x00` | 0 | Index item begin (type VARINT) |
 | Index Value | `0x00` | 0 | First battery instance |
@@ -108,7 +108,7 @@ Example payload (total voltage):
 
 | Field | Bytes | Value | Description |
 |--|--|--|--|
-| eType | `0x09` | 9 | Battery cell voltages begin (type LEN) |
-| LEN | `0x0c` | 12 | Length of subitems |
+| eType | `0x09` | 9 | Battery voltage begin (type LEN) |
+| LEN | `0x03` | 3 | Length of subitems |
 | Voltage Millivolts eType | `0x04` | 4 | Voltage Millivolts begin (type VARINT) |
 | Total Voltage | `0x84 0x73` | 14724 | 14.724V |
