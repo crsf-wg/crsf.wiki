@@ -43,11 +43,11 @@ A sensor item is the smallest unit of telemetry, representing a single value, su
 
 **NOTE**: Example uses ficticious eTypes as no official compound sensors are defined yet 
 
-* `0xc8 0x0f 0x1b 0x09 0x04 0xf4 0x4e 0xac 0x02 0x08 0x07 0xfc 0x01 0xbd 0x01 0x97 0x11 0x14 crc`
+* `0xc8 0x0f 0x1b 0x09 0x04 0xf4 0x4e 0xac 0x02 0x08 0x08 0x00 0xd9 0x13 0xeb 0x0b 0x97 0x11 0x14 crc`
   * Sync byte: `0xc8`
-  * Length: `0x0f` / `16`
+  * Length: `0x12` / `18`
   * Type: `0x1b` / `27`
-  * Payload: `0x09 0x04 0xf4 0x4e 0xac 0x02 0x08 0x07 0xfc 0x01 0xbd 0x01 0x97 0x11 0x14`
+  * Payload: `0x09 0x04 0xf4 0x4e 0xac 0x02 0x08 0x08 0x00 0xd9 0x13 0xeb 0x0b 0x97 0x11 0x14`
   * CRC: `crc`
 
 |Name|Bytes|Value|Description|
@@ -57,9 +57,10 @@ A sensor item is the smallest unit of telemetry, representing a single value, su
 | Altitude | `0xf4 0x4e` | 10100 | Altitude +10.0m |
 | VSpd | `0xac 0x02` | 300 | VSpd +1.5 m/s |
 | eType | `0x08` | 8 (`BATTERY_SENSOR`) | `BATTERY_SENSOR` compound sensor begin |
-| Len | `0x07` | 7 | Sensor contains 7 bytes |
-| VBat | `0xfc 0x01` | 252 | Battery voltage 25.2V |
-| Current | `0xbd 0x01` | 189 | Current 18.9A |
+| Length | `0x08` | 8 | 8 bytes follow |
+| Battery Index | `0x00` | 0 | First battery |
+| Total Voltage | `0xd9 0x13` | 2521 | 25.21V |
+| Total Current | `0xeb 0x0b` | 1899 | 18.99A |
 | Used capacity | `0x97 0x11` | 2199 | 2199mAh used  |
 | Remaining % | `0x14` | 20 | 20% remaining |
 
@@ -175,8 +176,9 @@ Example payload: `0x00 0x09 0x00 0xde 0x1c 0xdc 0x1c 0xd1 0x1c 0xf9 0x1c`
 
 Notes
 
-* "No battery present" should be indicated as just the battery index with no cell voltages, e.g. `0x01 0x01 0x00` for battery 0 not present.
+* "No battery present" should be indicated as just the battery index with no cell voltages, e.g. `0x00 0x01 0x00` for battery 0 not present.
 * No total voltage is transmitted, the total voltage should be the sum of the cell voltages.
+* Do not send trailing zeroes for cells which are not present (e.g. do not always send 8 cells if only 4 are detected).
 * Implementations may choose to report total battery voltage using this compound sensor by reporting the total voltage in Cell Voltage 0. However, in that case they **must not** also publish cell voltages.
 * Only one battery per report.
 
@@ -249,6 +251,28 @@ Notes
 * Fill only the optional fields to the last available value. i.e. do not fill the entire report with zeroes the the values are not available.
 * Only one BEC per report
 
+### Example: Model Name (eType 0x03)
+
+**Purpose**: The control link receiver (ExpressLRS / Crossfire) or Flight Controller may use this field to identify itself to the handset on connection. This can be used by the handset to verify the correct model is selected, or auto-select another model in response to the connection. Not present in CRSF
+
+| Field | Type | Description |
+|--|--|--|
+| eType | `UINT` | `0x03` / `3` | 
+| Length | `UINT` | Total encoded length of all data in this message |
+| Model Name | `STRING` | User-entered model name |
+
+Example Payload: `0x03 0x0c 0x0b 0x47 0x65 0x6e 0x74 0x6c 0x65 0x20 0x4c 0x61 0x64 0x79`
+
+| Field | Bytes | Value | Description |
+|--|--|--|--|
+| eType | `0x03` | 33 | Model Name compound sensor begin |
+| Length | `0x0c` | 12 | 12 bytes follow |
+| Model Name | `0x0b 0x47 0x65 0x6e 0x74 0x6c 0x65 0x20 0x4c 0x61 0x64 0x79` | Gentle Lady | 11 chars
+
+Note
+
+* Maxium encoded Model Name size 20
+
 ### Example: Battery (eType 0x08)
 
 **Purpose**: Comprehensive battery overview including voltage, current, consumption, and remaining percentage. Present in CRSF, but with lower precision.
@@ -273,32 +297,35 @@ Example payload: `0x08 0x08 0x00 0xd9 0x13 0xeb 0x0b 0x97 0x11 0x14`
 | Total Voltage | `0xd9 0x13` | 2521 | 25.21V |
 | Total Current | `0xeb 0x0b` | 1899 | 18.99A |
 | Used capacity | `0x97 0x11` | 2199 | 2199mAh used  |
-| Remaining % | `0x14` | 20 | 20% remaining
+| Remaining % | `0x14` | 20 | 20% remaining |
 
 Notes
 
 * One battery per report
 
-### Example: Model Name (eType 0x03)
+### Example: Baro Alt (eType 0x09)
 
-**Purpose**: The control link receiver (ExpressLRS / Crossfire) or Flight Controller may use this field to identify itself to the handset on connection. This can be used by the handset to verify the correct model is selected, or auto-select another model in response to the connection. Not present in CRSF
+**Purpose**: Strictly to demonstrate `INT` data type. Present in CRSF.
 
 | Field | Type | Description |
 |--|--|--|
-| eType | `UINT` | `0x03` / `3`
-| Model Name | `STRING` | User-entered model name |
+| eType | `UINT` | `0x09` / `9` |
+| Length | `UINT` | Total encoded length of all data in this message |
+| Altitude | `UINT` | Altitude in decimeters (0.1m) +1000m (10000) |
+| VSpd | `INT` | Optional. Vertical speed in centimeters/s (0.01m/s) |
 
-Example Payload: `0x03 0x0b 0x47 0x65 0x6e 0x74 0x6c 0x65 0x20 0x4c 0x61 0x64 0x79`
+Example payload: `0x09 0x04 0xf4 0x4e 0xac 0x02`
 
 | Field | Bytes | Value | Description |
 |--|--|--|--|
-| eType | `0x03` | 33 | Model Name compound sensor begin |
-| Model Name | `0x0b 0x47 0x65 0x6e 0x74 0x6c 0x65 0x20 0x4c 0x61 0x64 0x79` | Gentle Lady | 11 chars
+| eType | `0x09` | 9 | BaroAlt compound sensor begin |
+| Length | `0x04` | 4 | 4 bytes follow |
+| Altitude | `0xf4 0x4e` | 10100 | Altitude +10.0m |
+| VSpd | `0xac 0x02` | 300 | VSpd +1.5 m/s |
 
-Note
+Notes
 
-* Maxium encoded name size 20
-* For this sensor, because the entire payload after the eType is a string, only a single length field is needed.
+* DESIGN: Altitude would likely be better expressed as `INT` type? Largest UINT+1000m that can be expressed in 2 bytes is around -1000m to 638.3m. Largest INT(no offset) that can be expressed in 2 bytes is -819.1m to 819.1m. No positive altitude can be expressed in 1 byte with UINT+1000m, INT=6.3m so size at 1 byte is not worth considering. 3 bytes UINT -1000m/208715.1m, INT -104857.5/104857.5m.
 
 ## Reseved eTypes
 
