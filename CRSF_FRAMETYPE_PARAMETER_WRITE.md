@@ -1,7 +1,9 @@
 ### Write Parameter (0x2D)
 
 Write parameter is used to set a value or execute a command. Payload is `[field index] [value]` where value's length is dependent on the
-field type. The field indexes are not fixed, you can not simply set field 11 and expect it to be BIND.
+field type. The encoded format of the data value is the same as it was received via [[CRSF_FRAMETYPE_PARAMETER_SETTINGS_ENTRY]].
+
+Field indexes are not fixed. You can not simply set field 11 and expect it to be BIND.
 
 * uint8_t field index
 * uint8_t / uint16_t / uint32_t value. Size is dependent on the type of the parameter.
