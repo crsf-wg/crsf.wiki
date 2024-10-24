@@ -135,7 +135,7 @@ A string is a Varint encoded length, followed by UTF-8 character data, encoded a
 
 ## Compound Sensor Formal Specification
 
-Compound sensors may be submitted the the crsf-wg for approval and inclusion in the formal CRSF-E dictionary. An approved compound sensor will be assigned a permanent ID referred to here as the `eType`. Care should be taken to define the sensor as broadly as possible to support the most generalized usage and the largest collection of sensor items rather than simply requesting a new eType for individual values.
+Compound sensors may be submitted to the crsf-wg for approval and inclusion in the formal CRSF-E dictionary. An approved compound sensor will be assigned a permanent ID referred to here as the `eType`. Care should be taken to define the sensor as broadly as possible to support the most generalized usage and the largest collection of sensor items rather than simply requesting a new eType for individual values.
 
 Sensor definitions **must** contain at least 4 sections
 
@@ -144,12 +144,14 @@ Sensor definitions **must** contain at least 4 sections
   * Field: Name of field. Must start with a row for eType 
   * Type: Data type of field, `UINT`, `INT`, or `STRING`
   * Description: Information about what the data is. If additional transformation of the value is required, such as scaling or shifting the value, the description **must** include this information as part of the specification. Do not include examples here.
-3. Example payload: An example hexidecimal payload followed by table containing Field, Bytes, Value, Description. In the case of a payload containing strings, the example may be presented in canonical format (aka `hexdump -C`). Multiple examples may be included.
+3. Example payload: An example hexdecimal payload followed by table containing Field, Bytes, Value, Description. In the case of a payload containing strings, the example may be presented in canonical format (aka `hexdump -C`). Multiple examples may be included.
   * Field: Same name as field from the Message Format section
-  * Bytes: Hexidecimal bytes from the full payload
-  * Value: Varint decoded value of the hexidecimal bytes, not transformed
+  * Bytes: Hexadecimal bytes from the full payload
+  * Value: Varint decoded value of the hexadecimal bytes, not transformed
   * Description: Transformed final value as the user would expect to see it, along with additional information specific to that value.
 4. Notes: Notes regarding representing interesting values, or best practices.
+
+crsf-wg will attenmt to reserve eTypes below 128 (single byte eTypes) for use with compound sensors that are expected to be used more broadly.
 
 ### Example: Battery Cell Voltages (eType 0x00)
 
@@ -305,7 +307,7 @@ Notes
 
 ### Example: Baro Alt (eType 0x09)
 
-**Purpose**: Strictly to demonstrate `INT` data type. Present in CRSF.
+**Purpose**: Strictly to demonstrate `INT` data type and method for evaluating proper type for sensor items. Present in CRSF.
 
 | Field | Type | Description |
 |--|--|--|
@@ -325,7 +327,7 @@ Example payload: `0x09 0x04 0xf4 0x4e 0xac 0x02`
 
 Notes
 
-* DESIGN: Altitude would likely be better expressed as `INT` type? Largest UINT+1000m that can be expressed in 2 bytes is around -1000m to 638.3m. Largest INT(no offset) that can be expressed in 2 bytes is -819.1m to 819.1m. No positive altitude can be expressed in 1 byte with UINT+1000m, INT=6.3m so size at 1 byte is not worth considering. 3 bytes UINT -1000m/208715.1m, INT -104857.5/104857.5m.
+* DESIGN: Altitude would likely be better expressed as `INT` type. Largest UINT+1000m that can be expressed in 2 bytes is around -1000m to 638.3m. Largest INT(no offset) that can be expressed in 2 bytes is -819.1m to 819.1m. No positive altitude can be expressed in 1 byte with UINT+1000m, INT=6.3m so size at 1 byte is not worth considering. 3 bytes UINT -1000m/208715.1m, INT -104857.5/104857.5m.
 
 ## Reseved eTypes
 
