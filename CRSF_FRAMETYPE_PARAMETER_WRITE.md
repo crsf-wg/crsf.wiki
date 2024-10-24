@@ -6,7 +6,7 @@ field type. The encoded format of the data value is the same as it was received 
 Field indexes are not fixed. You can not simply set field 11 and expect it to be BIND.
 
 * uint8_t field index
-* uint8_t / uint16_t / uint32_t value. Size is dependent on the type of the parameter.
+* uint8_t / uint16_t / uint32_t / string value. Size is dependent on the type of the parameter.
 
 Note that ExpressLRS's implementation of the CRSF Config protocol assumes the client will reload most same-level parameters to account for any changes to other items caused by a Write Parameter. This includes the parent folder item if this item is a child, as well as any other value types (e.g. SELECT, UINT8, INFO). Sub-FOLDER type and COMMAND type parameters, as well as any child parameters of this item are not refreshed.
 
