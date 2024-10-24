@@ -51,7 +51,7 @@ For 0x09 SELECT (drop down selection) type, value contains
 For 0x0A STRING (editable string) type, value contains
  
   * string current value
-  * uint8_t maximum string length allowed
+  * uint8_t maximum string length allowed (optional)
 
 For 0x0B FOLDER (item containing sub items) type
 
