@@ -143,7 +143,7 @@ Sensor definitions **must** contain at least 4 sections
 2. Message format: A table containing Field, Type, and Description
   * Field: Name of field. Must start with a row for eType 
   * Type: Data type of field, `UINT`, `INT`, or `STRING`
-  * Description: Information about what the data is and additional transformation required. Do not include examples here.
+  * Description: Information about what the data is. If additional transformation of the value is required, such as scaling or shifting the value, the description **must** include this information as part of the specification. Do not include examples here.
 3. Example payload: An example hexidecimal payload followed by table containing Field, Bytes, Value, Description. In the case of a payload containing strings, the example may be presented in canonical format (aka `hexdump -C`). Multiple examples may be included.
   * Field: Same name as field from the Message Format section
   * Bytes: Hexidecimal bytes from the full payload
@@ -216,7 +216,7 @@ Notes
 
 * Temperature reported with a value of 0 means not available (not -40C).
 * ESC Status bits map directly to DSHOT-EDT status bits.
-* Fill only the optional fields to the last available value. i.e. do not fill the entire report with zeroes the the values are not available.
+* Fill only the optional fields to the last available value. i.e. do not fill the entire report with zeroes if the values are not available.
 * Only one ESC per report.
 
 ### Example: BEC Monitoring (eType 0x02)
