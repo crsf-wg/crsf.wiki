@@ -71,7 +71,11 @@ For 0x0D COMMAND (execute command / status) type
     * 4 - CONFIRMED - user has clicked confirm
     * 5 - CANCEL - user has requested cancel
     * 6 - QUERY - host is requested updated status
+  * uint8_t timeout - In units of 10ms ticks, e.g. 200 = 2000ms = 2s. The exact purpose of this field is unclear. ExpressLRS uses this as the polling interval for refreshing the command status.
   * string info / status
+
+
+### Example SELECT type message
 
 ```
 TX: C8 21 2B EA EE                               к!+ко
