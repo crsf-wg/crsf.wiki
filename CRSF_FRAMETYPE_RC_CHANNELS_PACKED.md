@@ -2,7 +2,7 @@
 
 RC channels data going from the handset to the transmitter module, and going from the receiver to the flight controller use the same packet type: `CRSF_FRAMETYPE_RC_CHANNELS_PACKED` (0x16). The data is just 16x channels packed to 11 bits (LSB-first, little endian). `[sync] 0x18 0x16 [channel00:11] [channel01:11] ... [channel15:11] [crc8]`.
 
-ExpressLRS: Adds an additional 17th channel to indicate arm status when transmitting channels from the handset to the TX module. If the packet payload length is 0x18, then this value is not present and ExpressLRS will use ch4 to trigger "armed" behavior. Payload length 0x19 indicates the last byte contains an additional 1-bit channel to trigger armed behavior (0=disarmed 1=armed). ExpressLRS >=4.0.0 / EdgeTX v2.11 (?)
+ExpressLRS: Adds an additional byte to indicate arm status when transmitting channels from the handset to the TX module. If the packet payload length is 0x18, then this value is not present and ExpressLRS will use ch4 to trigger "armed" behavior. Payload length 0x19 indicates the last byte contains an additional 1-bit channel to trigger armed behavior (0=disarmed 1=armed). ExpressLRS >=4.0.0 / EdgeTX v2.11 (?)
 
 Depending on the endianness of your platform, this struct may work to encode/decode the channels data:
 
