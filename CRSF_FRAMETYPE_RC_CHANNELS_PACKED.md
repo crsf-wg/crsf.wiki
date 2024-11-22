@@ -33,8 +33,8 @@ The values are CRSF channel values (0-1984). CRSF 172 represents 988us, CRSF 992
 
 ```c
 // Conversion of CRSF channel value <-> us
-crsf = 992 + (5/8 * (us - 1500))
-us = 1500 + (8/5 * (crsf - 992))
+crsf = 992 + (8/5 * (us - 1500))
+us = 1500 + (5/8 * (crsf - 992))
 ```
 
 ## Example Parsing Code
